@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1268e8">
+  <meta name="description" content="YUINOVAのローマ字タイピング練習ツール">
+  <title>YUINOVA TYPING</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <button class="brand" type="button" data-go-home aria-label="スタート画面へ戻る">
+        <span class="brand-mark">Y</span>
+        <span><strong>YUINOVA</strong><small>TYPING TEST</small></span>
+      </button>
+      <a class="official-link" href="#" aria-label="YUINOVA公式サイト（準備中）" title="公式サイトURLは準備中です">
+        <img src="assets/logo-yuinova.png" alt="YUINOVA">
+        <span>Official</span>
+      </a>
+    </header>
+
+    <main>
+      <section id="start-screen" class="screen active" aria-labelledby="start-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> YOUR NEXT STEP</p>
+            <h1 id="start-title">指先から、<br><em>あたらしい一歩。</em></h1>
+            <p class="lead">日本語をローマ字で入力する、シンプルなタイピングテスト。速さと正確さから、今のレベルを見つけよう。</p>
+            <button id="start-button" class="primary-button space-button" type="button">
+              <kbd>SPACE</kbd> スペースキーでスタート <span aria-hidden="true">→</span>
+            </button>
+            <p class="start-note">全 <b id="question-count">3</b> 問 ・ 登録不要 ・ 履歴はこの端末に保存</p>
+          </div>
+          <div class="hero-panel" aria-hidden="true">
+            <div class="key-cloud">
+              <span>J</span><span>O</span><span>B</span><span>!</span>
+            </div>
+            <div class="hero-score"><small>YOUR LEVEL</small><strong>S<span>+</span></strong></div>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          </div>
+        </div>
+
+        <section class="history-section" aria-labelledby="history-title">
+          <div class="section-heading">
+            <div><p class="eyebrow"><span></span> YOUR RECORDS</p><h2 id="history-title">これまでの記録</h2></div>
+            <button id="clear-history" class="text-button" type="button" hidden>履歴を削除</button>
+          </div>
+          <div id="history-content"></div>
+        </section>
+      </section>
+
+      <section id="test-screen" class="screen" aria-labelledby="test-heading">
+        <div class="test-topline">
+          <div><p class="eyebrow"><span></span> TYPING NOW</p><h2 id="test-heading">落ち着いて、正確に。</h2></div>
+          <div class="progress-label"><span id="current-number">1</span> / <span id="total-number">3</span></div>
+        </div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+
+        <div class="typing-stage">
+          <div class="mascot-wrap" aria-hidden="true">
+            <div class="speech">その調子！</div>
+            <img id="mascot" src="assets/mascot-shimaenaga.png" alt="">
+          </div>
+          <div id="prompt-card" class="prompt-card">
+            <p id="kana-line" class="kana-line"></p>
+            <div id="romaji-line" class="romaji-line" aria-live="polite"></div>
+            <p class="keyboard-hint">画面を見たまま、ローマ字キーを入力してください</p>
+          </div>
+        </div>
+
+        <div class="live-stats" aria-label="現在の成績">
+          <div><span>WPM</span><strong id="live-wpm">0</strong></div>
+          <div><span>正確度</span><strong id="live-accuracy">100<small>%</small></strong></div>
+          <div><span>打鍵数</span><strong id="live-keystrokes">0</strong></div>
+          <div><span>経過時間</span><strong id="live-time">0:00</strong></div>
+        </div>
+        <button id="quit-button" class="text-button quit-button" type="button">テストをやめる</button>
+      </section>
+
+      <section id="result-screen" class="screen" aria-labelledby="result-title">
+        <div class="result-card">
+          <div class="rank-area">
+            <p class="eyebrow light"><span></span> TEST COMPLETE</p>
+            <p>あなたのレベル</p>
+            <div id="result-rank" class="result-rank">A</div>
+            <p id="rank-message" class="rank-message"></p>
+          </div>
+          <div class="result-detail">
+            <p class="eyebrow"><span></span> YOUR RESULT</p>
+            <h2 id="result-title">おつかれさまでした！</h2>
+            <div class="score-row"><span>総合スコア</span><strong id="result-score">0<small>/100</small></strong></div>
+            <div class="result-metrics">
+              <div><span>WPM</span><strong id="result-wpm">0</strong></div>
+              <div><span>正確度</span><strong id="result-accuracy">0%</strong></div>
+              <div><span>打鍵数</span><strong id="result-keystrokes">0</strong></div>
+              <div><span>経過時間</span><strong id="result-time">0:00</strong></div>
+            </div>
+            <div class="result-actions">
+              <button id="retry-button" class="primary-button" type="button">もう一度挑戦 <span>↻</span></button>
+              <button class="secondary-button" type="button" data-go-home>トップへ戻る</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="countdown-overlay" class="countdown-overlay" aria-live="assertive" aria-label="開始までのカウントダウン">
+      <p>GET READY</p>
+      <strong id="countdown-number">3</strong>
+    </div>
+    <footer><span>© YUINOVA</span><span>つながる、その先へ。</span></footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
