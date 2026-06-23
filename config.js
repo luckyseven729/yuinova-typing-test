@@ -1,7 +1,7 @@
 window.YUINOVA_CONFIG = {
   questionCount: 10,
   storageKey: "yuinovaTypingHistoryV1",
-  officialUrl: "#",
+  officialUrl: "https://yuinova-web.vercel.app",
   score: {
     targetWpm: 80,
     targetSeconds: 75,
